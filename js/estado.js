@@ -1,0 +1,2 @@
+// ESTADO: o objeto G, com tudo que está acontecendo agora (jogador, criaturas, cerco, desafio...). Separado para todos os arquivos poderem usar.
+export const G = { J: null, eu: null, ents: [], t: 0, cena: null, cam: null, leve: false, tela: null, mundo: null, cerco: null, chefe: null, luta: 0, regiao: null, auto: false, dir: { x: 0, z: 0 }, giro: 0, incl: .42, zoom: 8.5, alvoPonto: null, caminho: null };

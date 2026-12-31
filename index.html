@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estandarte</title>
+<meta name="claude:search" content="Jogo de RPG de fantasia em 3D para uma pessoa, com clã, rivais e outros jogadores controlados pelo computador. Tem cinco povos, oito classes com quatro evoluções, golpes próprios, chefes, encantamento de armas, cerco ao forte, arena com ranking, masmorra, montarias, missões do dia, noite e chuva. Joga no celular e no computador, com vozes em português.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/jogo.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="theme-color" content="#13202a"><meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estandarte"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="cena"></canvas>
+<div id="hud"></div>
+<main id="inicio" hidden></main>
+<div id="carga"><h1>Estandarte</h1><div class="bar"><i></i></div><span>Carregando</span></div>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
