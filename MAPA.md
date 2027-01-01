@@ -44,6 +44,7 @@ Jogo 3D de uma pessoa. Abre em `index.html`. Não precisa compilar.
 | Guia do jogo, botão ? (textos e o que recomendar) | `js/guia.js` |
 | Teclas, toque, carregamento | `js/principal.js` |
 | Música, sons e volume | `js/som.js` |
+| Botão Testar fala (Opções) | `js/som.js` (`testaFala`), texto em `js/tela.js` |
 | Salvar o jogo, código para levar o personagem | `js/guarda.js` |
 | Versão da tela inicial (ícone, nome, uso sem internet) | `app/` (monta com `python3 app/monta.py PASTA`) |
 
