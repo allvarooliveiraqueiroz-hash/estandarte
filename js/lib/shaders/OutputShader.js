@@ -44,7 +44,13 @@ const OutputShader = {
 
 			// tone mapping
 
-			#ifdef LINEAR_TONE_MAPPING
+			#ifdef TOM_PROPRIO
+
+				gl_FragColor.rgb = CustomToneMapping( gl_FragColor.rgb );
+				vec2 vg = vUv - .5;
+				gl_FragColor.rgb *= 1. - smoothstep( .3, .85, dot( vg, vg ) * 1.9 ) * .3;
+
+			#elif defined( LINEAR_TONE_MAPPING )
 
 				gl_FragColor.rgb = LinearToneMapping( gl_FragColor.rgb );
 

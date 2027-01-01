@@ -11,6 +11,10 @@ Jogo 3D de uma pessoa. Abre em `index.html`. Não precisa compilar.
 | Elementos dos golpes (fogo, gelo, raio, sombra, terra, luz, vento, alma): cores, estouro, chão rachado | `js/efeitos.js` (`ELEM`, `ELCLASSE`) |
 | Jeito de andar: pé firme, quadril, curva, rabo | `js/passos.js` (`JEITO`) |
 | Aparência dos personagens (corpo, roupa por evolução, cabelo) | `js/herois.js` |
+| Deixar os enfeites mais vivos ou mais sérios | `js/herois.js` (`sobrio`), `js/armas.js` (`velha`) |
+| Cor da pele e do cabelo de cada povo | `js/dados.js` (`POVOS`) |
+| Arco: corda, flecha e mira | `js/armas.js` (`miraArco`) |
+| Gráfico Suave e Ultra | escolha em `js/principal.js`, botões em `js/tela.js` |
 | Armas em 3D | `js/armas.js` |
 | Movimentos (qual animação cada golpe usa) | `js/movimento.js` |
 | Monstros em 3D (tamanho, cor) | `js/bichos.js` |
@@ -32,6 +36,9 @@ Jogo 3D de uma pessoa. Abre em `index.html`. Não precisa compilar.
 | Mascotes: como andam, lutam, pegam moedas, nível | `js/mascote.js` |
 | Poder do conjunto completo | `js/dados.js` (`PODER`) |
 | Presença de 7 dias e clã que caça com o jogo fechado | `js/progresso.js` |
+| Golpe carregado, golpe final, câmera lenta, equilíbrio do chefe, forma lendária, caçador rival | `js/luta.js` (números no começo) |
+| Conta na nuvem: quadro de entrar e criar | `js/conta.js` |
+| Banco de dados (Supabase, projeto `estandarte`): contas, sessões, cópias de 7 dias | `js/guarda.js` (funções `est_*`) |
 | Vibração do celular | `js/som.js` (`treme`) |
 | Tutorial do começo (textos e ordem dos passos) | `js/tutorial.js` |
 | Guia do jogo, botão ? (textos e o que recomendar) | `js/guia.js` |
@@ -42,6 +49,7 @@ Jogo 3D de uma pessoa. Abre em `index.html`. Não precisa compilar.
 
 ## Outros
 - `js/estado.js` o objeto `G` (tudo que está acontecendo agora) · `js/icones.js` ícones · `js/malha.js` materiais e brilho das armas · `js/lib/` Three.js (não mexer; o `GLTFLoader.js` tem um ajuste para a página do Claude)
+- `mod/rosto.bin` cabeças, olhos, cabelos e barbas · `tex/rosto_*` pele do rosto · `tex/fios` cabelo · `tex/k_* r_* w_* p_*` armadura, couro, manto e roupa simples
 - `mod/` modelos 3D · `tex/` texturas · `voz/` falas em MP3 (nome do arquivo = id em `FALAS`, no `dados.js`)
 - `PESQUISA.md` como o gênero funciona · `CREDITOS.md` de onde veio cada coisa
 - No GitHub: ramo `main` = projeto · ramo `gh-pages` = site montado que o celular abre (gerar com `app/monta.py`, não editar à mão)

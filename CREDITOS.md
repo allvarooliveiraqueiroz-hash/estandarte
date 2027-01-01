@@ -2,6 +2,7 @@
 | O quê | De quem | Licença |
 |---|---|---|
 | Heróis, roupas, armas, vários monstros, cavalo, árvores e construções | Quaternius | CC0 |
+| Rostos, olhos, cabelos e barbas | MakeHuman e comunidade | CC0 |
 | Movimentos dos personagens | Mesh2Motion | CC0 |
 | Alguns monstros (feitos com ajuda de IA pelo autor) | Grab3D | CC0 |
 | Objetos do mundo | Kenney | CC0 |

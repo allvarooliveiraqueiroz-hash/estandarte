@@ -7,10 +7,10 @@ export const NV_EVOLUI = [1, 10, 20, 35];
 export const POVOS = {
   valorense: { nome: 'Valorense', desc: 'Gente do planalto. Equilibrada, aprende rápido.', dom: '+10% de experiência', bonus: { xp: .10 }, classes: ['baluarte', 'dancarino', 'tecelao', 'voz'],
     alt: 1, larg: 1, peles: ['#e8b892', '#c98d62', '#9a623f', '#6d432b'], cabelos: ['#3a2418', '#8a5a2a', '#d9b063', '#1c1a20', '#a33a22'], olho: '#3f7fb5' },
-  plumario: { nome: 'Plumário', desc: 'Povo do vento, com crista de penas no lugar do cabelo. Veloz.', dom: '+8% de velocidade de ataque e corrida', bonus: { vel: .08 }, classes: ['falcoeiro', 'sombra', 'voz', 'chamador'],
-    alt: 1.05, larg: .9, peles: ['#f0d2ae', '#d8a878', '#b98a68'], cabelos: ['#2f8f8a', '#e8e2cf', '#d2662e', '#3c62b8'], olho: '#e0a020' },
-  brasideo: { nome: 'Brasídeo', desc: 'Pele de carvão com brasa correndo nas rachaduras. Golpe crítico pesado.', dom: '+20% de dano crítico', bonus: { crit: .20 }, classes: ['sombra', 'tecelao', 'dancarino', 'chamador'],
-    alt: 1.02, larg: .97, peles: ['#6a5c62', '#7c625a', '#565470'], cabelos: ['#ff7a22', '#ffb040', '#ff4a3a', '#6ad0ff'], olho: '#ffd060' },
+  plumario: { nome: 'Plumário', desc: 'Povo do vento, alto e fino, de orelha pontuda. Veloz.', dom: '+8% de velocidade de ataque e corrida', bonus: { vel: .08 }, classes: ['falcoeiro', 'sombra', 'voz', 'chamador'],
+    alt: 1.05, larg: .9, peles: ['#f0d2ae', '#d8a878', '#b98a68'], cabelos: ['#c9bfa6', '#e8e2d4', '#8a4a2a', '#2c3440'], olho: '#e0a020' },
+  brasideo: { nome: 'Brasídeo', desc: 'Povo das cinzas, de pele escura e cabelo claro. Golpe crítico pesado.', dom: '+20% de dano crítico', bonus: { crit: .20 }, classes: ['sombra', 'tecelao', 'dancarino', 'chamador'],
+    alt: 1.02, larg: .97, peles: ['#8a7c86', '#8f7a72', '#74708c'], cabelos: ['#dcd6d0', '#a89a8c', '#5a1c1a', '#8fa0b4'], olho: '#ffd060' },
   rochalvo: { nome: 'Rochalvo', desc: 'Gigantes das pedreiras, com chifres de carneiro. Aguentam tudo.', dom: '+15% de vida', bonus: { hp: .15 }, classes: ['quebra', 'baluarte', 'voz', 'chamador'],
     alt: 1.14, larg: 1.24, peles: ['#b98f7a', '#8f7466', '#a9a29a'], cabelos: ['#e9e0d0', '#5b3b2a', '#2b2622'], olho: '#7fb84a' },
   cobrim: { nome: 'Cobrim', desc: 'Baixinhos de orelha grande e óculos na testa. Acham mais tesouro.', dom: '+25% de moedas e achados', bonus: { ouro: .25 }, classes: ['quebra', 'falcoeiro', 'baluarte', 'tecelao'],
@@ -99,8 +99,8 @@ export const ARMAS = { espadaEscudo: 'Espada e escudo', adagas: 'Adagas', arco: 
 export const GRAUS = [
   { nome: 'Ferro', nv: 1, cor: '#9aa3ad', cor2: '#6b4a2e', brilho: '#cfd8e0', preco: 60 },
   { nome: 'Bronze-Rubro', nv: 8, cor: '#c0713c', cor2: '#7a2f22', brilho: '#ffb070', preco: 600 },
-  { nome: 'Prata', nv: 16, cor: '#d5deea', cor2: '#2f5fa8', brilho: '#9fd0ff', preco: 2800 },
-  { nome: 'Aurora', nv: 25, cor: '#e8c25a', cor2: '#6a3fa8', brilho: '#ffe08a', preco: 9000 },
+  { nome: 'Prata', nv: 16, cor: '#aab2bc', cor2: '#2a3a58', brilho: '#9fc0e0', preco: 2800 },
+  { nome: 'Aurora', nv: 25, cor: '#a8894a', cor2: '#46306a', brilho: '#e8cf90', preco: 9000 },
   { nome: 'Soberano', nv: 33, cor: '#39404f', cor2: '#c22a3a', brilho: '#ff5a6a', preco: 26000 }];
 // ---------- loja de luxo ---------- (bonus: atq, def, hp, crit, vel em fração; o desenho fica em enfeites.js, menos a capa, que é este "v")
 export const MONTARIAS = {
@@ -318,5 +318,6 @@ export const FALAS = {
   u_baluarte_m: F('faber', 'Ninguém passa!', .86), u_baluarte_f: F('dora', 'Ninguém passa!', .97), u_sombra_m: F('alex', 'Apague a luz.', .95), u_sombra_f: F('dora', 'Apague a luz.', 1), u_falcoeiro_m: F('cadu', 'Voa, falcão!', 1.05), u_falcoeiro_f: F('dora', 'Voa, falcão!', 1.02, .92),
   u_dancarino_m: F('faber', 'Que venham mil lâminas!', 1), u_dancarino_f: F('dora', 'Que venham mil lâminas!', 1.03), u_quebra_m: F('jeff', 'A terra vai tremer!', .95), u_quebra_f: F('dora', 'Agora a terra vai tremer!', 1, .92), u_tecelao_m: F('alex', 'Que a estrela caia agora!', 1), u_tecelao_f: F('dora', 'Que a estrela caia agora!', 1.03),
   u_voz_m: F('alex', 'Que nasça o dia!', 1.03), u_voz_f: F('dora', 'Que nasça o dia!', 1.08), u_chamador_m: F('cadu', 'Acorde, ancestral!', .95), u_chamador_f: F('dora', 'Acorde, ancestral!', 1.02),
+  caca0: F('dora', 'Achei você. Ninguém foge de mim.', .9, 1), caca1: F('alex', 'Sua cabeça vale ouro!', .9, 1.02), caca2: F('cadu', 'Você não vai ouvir a flecha.', .88, .95), caca3: F('santa', 'Que pena. Eu até gostava de você.', .98, .95), caca4: F('jeff', 'Dance comigo!', .95, 1.08), caca5: F('alex', 'Daqui você não passa.', .82, .92), cacaV: F('alex', 'Da próxima vez, traga mais gente.', .88, 1), quebrou: F('cadu', 'Ele quebrou! Agora, com tudo!', 1.05, 1.1), cheserpe: F('santa', 'O inverno desceu do céu. Ajoelhem-se.', .8, .88),
   a_vence: F('cadu', 'Mandamos bem, chefe!', 1.08), a_cura: F('dora', 'Aguenta, eu te curo!', 1.12, 1.08), a_chefe: F('jeff', 'Cuidado com o círculo vermelho!', .95, 1.08), a_oi: F('jeff', 'Tô contigo, chefe!', .95, 1.05),
 };
