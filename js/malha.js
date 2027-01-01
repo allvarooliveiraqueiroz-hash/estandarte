@@ -97,26 +97,26 @@ export class Malha {
 }
 
 // MATERIAL dos enfeites e armas: cor, aspereza, metal e brilho vêm da própria peça + luz de contorno + grão fino
-export const tempo = { value: 0 };
+export const tempo = { value: 0 }, noite = { value: 0 }; // noite: 0 dia, 1 noite (personagens ganham luz própria para não sumir)
 const RUIDO = `float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
-export const novosU = (borda) => ({ uFlash: { value: new THREE.Color(0, 0, 0) }, uBorda: { value: new THREE.Color(borda || '#8fa8d0') }, uAlfa: { value: 1 }, uVel: { value: 0 }, uBrasa: { value: 0 }, uTempo: tempo });
+export const novosU = (borda) => ({ uFlash: { value: new THREE.Color(0, 0, 0) }, uBorda: { value: new THREE.Color(borda || '#8fa8d0') }, uAlfa: { value: 1 }, uVel: { value: 0 }, uBrasa: { value: 0 }, uCorB: { value: new THREE.Color(1, .3, .05) }, uTempo: tempo, uNoite: noite });
 export function criaMaterial(o = {}) {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, envMapIntensity: o.env ?? .75, side: THREE.DoubleSide, shadowSide: THREE.BackSide, map: o.mapa || null });
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1, envMapIntensity: o.env ?? .75, side: THREE.DoubleSide, shadowSide: THREE.BackSide, map: o.mapa || null, alphaTest: o.fio ? .42 : 0 });
   const u = o.u || novosU(o.borda), onda = o.mapa ? 1 : 0;
   m.userData.u = u; if (o.fantasma) { m.transparent = true; m.depthWrite = false; m.blending = THREE.AdditiveBlending; }
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMat;varying vec3 vMat;varying vec3 vB;uniform float uTempo,uVel;' + (onda ? 'attribute float aOnda;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvMat=aMat;vB=position;' + (onda ? 'transformed.z-=aOnda*(uVel*.62+.035+sin(uTempo*4.6+position.y*6.+position.x*4.)*(.05+uVel*.09));transformed.y+=aOnda*uVel*.22;transformed.x+=aOnda*sin(uTempo*1.7+position.y*5.)*.035;' : ''));
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMat;varying vec3 vB;uniform vec3 uFlash,uBorda;uniform float uAlfa,uTempo;\n' + RUIDO)
-      .replace('#include <color_fragment>', '#include <color_fragment>\nfloat gr=n3(vB*22.)*.6+n3(vB*70.)*.4;diffuseColor.rgb*=' + (onda ? '.9+.16*gr;' : '.78+.36*gr;'))
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vMat;varying vec3 vB;uniform vec3 uFlash,uBorda;uniform float uAlfa,uTempo,uNoite;\n' + RUIDO)
+      .replace('#include <color_fragment>', '#include <color_fragment>\nfloat gr=n3(vB*22.)*.6+n3(vB*70.)*.4;diffuseColor.rgb*=' + (o.fio ? '1.;' : onda ? '.9+.16*gr;' : 'mix(.8+.34*gr,.5+.62*n3(vB*9.)+.3*(gr-.5),vMat.y);'))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(vMat.x+(gr-.5)*.22,.08,1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vMat.y;')
       .replace('#include <emissivemap_fragment>', `float bd=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),3.2);
-totalEmissiveRadiance+=vColor*vMat.z*(.85+.15*sin(uTempo*3.+vB.y*9.))+uBorda*bd*.2+uFlash*(.35+bd);`)
+totalEmissiveRadiance+=vColor*vMat.z*(.85+.15*sin(uTempo*3.+vB.y*9.))+uBorda*bd*mix(.1,.42,uNoite)+diffuseColor.rgb*vec3(.26,.31,.42)*uNoite+uFlash*(.35+bd);`)
       .replace('#include <opaque_fragment>', o.fantasma ? 'outgoingLight*=.55;diffuseColor.a=uAlfa*(.25+bd*.9);\n#include <opaque_fragment>' : '#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => 'est' + (o.fantasma ? 'f' : 'n') + onda; return m;
+  m.customProgramCacheKey = () => 'est' + (o.fantasma ? 'f' : 'n') + (o.fio ? 'h' : '') + onda; return m;
 }
 // MATERIAL dos modelos prontos: textura do artista + luz de contorno, clarão de golpe e brasa (Brasídeos)
 export function criaMaterialModelo(p, u, o = {}) {
@@ -125,10 +125,11 @@ export function criaMaterialModelo(p, u, o = {}) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvB=position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vB;uniform vec3 uFlash,uBorda;uniform float uAlfa,uTempo,uBrasa;\n' + (brasa ? RUIDO : ''))
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vB;uniform vec3 uFlash,uBorda,uCorB;uniform float uAlfa,uTempo,uBrasa,uNoite;\n' + (brasa ? RUIDO : ''))
       .replace('#include <emissivemap_fragment>', `float bd=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),3.);
-totalEmissiveRadiance+=uBorda*bd*.16+uFlash*(.35+bd);` + (brasa ? `float ra=abs(n3(vB*13.+3.)-.5)+abs(n3(vB*29.)-.5)*.35;float rc=smoothstep(.075,.0,ra);totalEmissiveRadiance+=vec3(1.,.3,.05)*rc*uBrasa*(.75+.35*sin(uTempo*2.+vB.y*7.));` : ''))
+totalEmissiveRadiance+=uBorda*bd*mix(.09,.4,uNoite)+diffuseColor.rgb*vec3(.26,.31,.42)*uNoite+uFlash*(.35+bd);` + (o.pele ? 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.06,.018,.008);' : '') + (brasa ? `float ra=abs(n3(vB*${(o.brasa.esc || 13).toFixed(1)}+3.)-.5)+abs(n3(vB*${((o.brasa.esc || 13) * 2.3).toFixed(1)})-.5)*.35;float rc=smoothstep(.075,.0,ra);totalEmissiveRadiance+=uCorB*rc*uBrasa*(.75+.35*sin(uTempo*2.+vB.y*7.));` : ''))
       .replace('#include <opaque_fragment>', fant ? 'outgoingLight*=.5;diffuseColor.a=uAlfa*(.22+bd*.9);\n#include <opaque_fragment>' : '#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => 'mod' + brasa + fant; return m;
+  if (o.ergue) { const f0 = m.onBeforeCompile; m.onBeforeCompile = s => { f0(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb+=(vec3(.05,.052,.06)+diffuseColor.rgb*.9)*(1.-smoothstep(0.,.16,dot(diffuseColor.rgb,vec3(.333))));'); }; } // roupa preta ganha dobra e costura
+  m.customProgramCacheKey = () => 'mod' + (o.pele ? 'p' : '') + (o.ergue ? 'e' : '') + (brasa ? 'b' + (o.brasa.esc || 13) : 0) + fant; return m;
 }
